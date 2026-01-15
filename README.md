@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Line Rehearsal
+
+A web app that helps actors memorize their lines by parsing play script PDFs and using text-to-speech to speak other characters' lines during practice sessions.
+
+## Features
+
+- Upload PDF play scripts
+- Automatic character and scene detection
+- Select your character and specific scenes to practice
+- Text-to-speech reads other characters' lines
+- Keyboard shortcuts for hands-free practice
+- Voice customization (speed, pitch, voice selection)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Copy PDF.js worker (required)
+cp node_modules/pdfjs-dist/build/pdf.worker.min.mjs public/
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How to Use
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Upload** - Drop a PDF play script on the landing page
+2. **Setup** - Select your character and optionally filter by scene
+3. **Practice** - Press Play; the app speaks other characters' lines and pauses for yours
+4. **Continue** - Click "I've Said My Line" or press Space to advance
 
-## Learn More
+## Keyboard Shortcuts
 
-To learn more about Next.js, take a look at the following resources:
+| Key | Action |
+|-----|--------|
+| Space | Play/Pause/Continue |
+| Left Arrow | Previous line |
+| Right Arrow | Skip line |
+| R | Repeat current line |
+| Escape | Stop playback |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Supported Script Formats
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The parser auto-detects common formats:
+- `CHARACTER: dialogue` (colon format)
+- Character name on own line with dialogue below (centered format)
 
-## Deploy on Vercel
+## Tech Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Next.js 15 (App Router)
+- TypeScript
+- Tailwind CSS
+- Zustand (state management)
+- pdfjs-dist (PDF parsing)
+- Web Speech API (text-to-speech)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Troubleshooting
+
+**Cache error on startup:**
+```bash
+rm -rf .next && npm run dev
+```
+
+**Scene selection shows 0 lines:**
+Clear browser localStorage and re-upload the PDF.
+
+## Deploy
+
+Deploy to Vercel:
+```bash
+npm run build
+```
+
+Or use the [Vercel Platform](https://vercel.com/new) for automatic deployments.
